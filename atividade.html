@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Simulação CNN</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h1 class="atividade">🎮 Você é a CNN</h1>
+
+<p class="atividade">Desenhe um número clicando nos pixels</p>
+
+<div id="grid"></div>
+
+<div class="controls">
+    <button onclick="aplicarFiltro()">🔍 Aplicar Filtro</button>
+    <button onclick="limpar()">🧹 Limpar</button>
+</div>
+
+<h2 id="resultado"></h2>
+<div id="escolha" style="display:none; margin-top:20px;">
+    <p style="text-align: center;">🔢 Esse padrão parece qual número?</p>
+
+    <div class="numeros">
+        <button onclick="responderNumero(0)">0</button>
+        <button onclick="responderNumero(1)">1</button>
+        <button onclick="responderNumero(2)">2</button>
+        <button onclick="responderNumero(3)">3</button>
+        <button onclick="responderNumero(4)">4</button>
+        <button onclick="responderNumero(5)">5</button>
+        <button onclick="responderNumero(6)">6</button>
+        <button onclick="responderNumero(7)">7</button>
+        <button onclick="responderNumero(8)">8</button>
+        <button onclick="responderNumero(9)">9</button>
+    </div>
+</div>
+
+<a style="align-items: center;"  href="quiz.html">🧠 Ir para Quiz</a>
+
+<script src="js/cnn.js"></script>
+
+</body>
+</html>

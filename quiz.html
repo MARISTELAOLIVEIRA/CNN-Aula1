@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz CNN</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<br>
+<br>
+<h1 class="titulo">🧠 Quiz Deep Learning</h1>
+<br>
+<br>
+<!-- 👤 NOME -->
+<div class="usuario">
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <button onclick="iniciarQuiz()">Iniciar</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quizContainer" style="display:none;">
+
+    <h2 id="pergunta"></h2>
+
+    <div id="respostas"></div>
+
+    <p id="feedback"></p>
+
+</div>
+<br>
+<br>
+<!-- RESULTADO FINAL -->
+<div id="finalContainer" style="display:none; text-align:center;">
+    <h2 id="resultadoFinal"></h2>
+    <button onclick="salvarResultado()">💾 Salvar Resultado</button>
+</div>
+
+<script src="js/quiz.js"></script>
+
+</body>
+</html>

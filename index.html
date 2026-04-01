@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Aula CNN</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+    <h1>🧠 Deep Learning</h1>
+    <p>Como a IA reconhece números?</p>
+</header>
+
+<!-- SLIDE 1 -->
+ <h2>🧠 O que é uma CNN?</h2>
+<section class="card reveal">
+
+    <div class="grid-imagens">
+        <img src="assets/imagens/cnn1.png">
+        <img src="assets/imagens/cnn2.png">
+    </div>
+<br>
+    <p class="destaque-texto">
+        
+        Uma CNN é uma rede neural especializada em entender imagens.
+    </p>
+<br>
+    <ul>
+        <li>👉 Ela não vê números como a gente</li>
+        <li>👉 Ela vê padrões nos pixels</li>
+    </ul>
+</section>
+<br>
+<br>
+<br>
+<br>
+
+<!-- SLIDE 2 -->
+ <h2>🔍 A imagem como números</h2>
+<section class="card reveal">
+    
+
+    <div class="grid-imagens">
+        <img src="assets/imagens/Imagem2.png">
+        <img src="assets/imagens/Imagem1-2.png"> 
+        <img src="assets/imagens/Imagem4.png">
+    </div>
+<br>
+    <p class="destaque-texto">
+        A imagem é só uma matriz de números
+    </p>
+<br>
+    <ul>
+        <li>cada quadradinho = pixel</li>
+        <li>valor de 0 a 255</li>
+        <li>isso vira entrada da IA</li>
+    </ul>
+</section>
+<br>
+<br>
+<br>
+<br>
+<!-- SLIDE 3 -->
+     <h2>🔎 Convolução</h2>
+<section class="card reveal">
+
+    <div class="grid-imagens">
+        <img src="assets/imagens/Imagem5.png">
+        <img src="assets/imagens/Imagem6.png">
+        <img src="assets/imagens/Imagem7.png">
+    </div>
+<br>
+    <p class="destaque-texto">
+        A CNN passa um filtro na imagem procurando padrões
+    </p>
+<br>
+    <ul>
+        <li>linhas</li>
+        <li>curvas</li>
+        <li>bordas</li>
+    </ul>
+
+    <p class="highlight">👉 isso é o Conv2D</p>
+</section>
+<br>
+<br>
+<br>
+<br>
+<!-- SLIDE 4 -->
+     <h2>🧱 Feature Maps</h2>
+<section class="card reveal">
+
+    <div class="grid-imagens">
+        <img src="assets/imagens/Imagem8.png">
+        <img src="assets/imagens/Imagem9.png">
+        <img src="assets/imagens/Imagem10.png">
+    </div>
+<br>
+    <p class="destaque-texto">
+        Cada filtro enxerga uma coisa diferente
+    </p>
+<br>
+    <ul>
+        <li>um vê borda</li>
+        <li>outro vê curva</li>
+        <li>outro vê forma</li>
+    </ul>
+    <p class="highlight">👉 isso vira mapas de características</p>
+</section>
+<br>
+<br>
+<br>
+<br>
+<!-- SLIDE 5 -->
+     <h2>📉 Pooling</h2>
+<section class="card reveal">
+
+    <div class="grid-imagens">
+        <img src="assets/imagens/Imagem11.png">
+        <img src="assets/imagens/Imagem12.png">
+        <img src="assets/imagens/Imagem13.png">
+    </div>
+<br>
+    <p class="destaque-texto">
+        A IA reduz a imagem mantendo o essencial
+    </p>
+<br>
+    <ul>
+        <li>elimina detalhes irrelevantes</li>
+        <li>mantém o padrão importante</li>
+    </ul>
+
+    <p class="highlight">👉 isso é o MaxPooling</p>
+</section>
+<br>
+<br>
+<br>
+<br>
+<!-- SLIDE 6 -->
+     <h2>🧠 Flatten + Dense</h2>
+<section class="card reveal">
+
+    <div class="grid-imagens">
+        <img src="assets/imagens/Imagem14.png">
+        <img src="assets/imagens/Imagem15.png">
+        <img src="assets/imagens/Imagem16.png">
+    </div>
+<br>
+    <p class="destaque-texto">
+        Agora a IA transforma tudo em números e decide
+    </p>
+<br>
+    <ul>
+        <li>Flatten → vetor</li>
+        <li>Dense → aprende padrões</li>
+        <li>Softmax → escolhe o número</li>
+    </ul>
+</section>
+<br>
+<br>
+<br>
+<br>
+<!-- SLIDE 7 -->
+     <h2>🔢 Saída da IA</h2>
+<section class="card reveal">
+
+    <div class="grid-imagens">
+        <img src="assets/imagens/Imagem17.png">
+        <img src="assets/imagens/Imagem18.png">
+        <img src="assets/imagens/Imagem19.png">
+    </div>
+<br>
+    <p class="destaque-texto">
+        A IA não dá certeza — ela dá probabilidades
+    </p>
+<br>
+    <ul>
+        <li>7 → 85%</li>
+        <li>1 → 10%</li>
+        <li>9 → 5%</li>
+    </ul>
+</section>
+<br>
+<br>
+<br>
+<br>
+<!-- FINAL -->
+     <h2>🔥 Como tudo se conecta</h2>
+<section class="card reveal final">
+
+    <p class="pipeline">
+        Imagem → Conv2D → Pooling → Conv2D → Pooling → Flatten → Dense → Resultado
+    </p>
+<br>
+    <p class="frase-final">
+        “A CNN não aprende números…  
+        ela aprende padrões que formam números.”
+    </p>
+
+    <a href="atividade.html">🎮 Ir para atividade</a>
+</section>
+
+<script src="js/particles.js"></script>
+<script src="js/reveal.js"></script>
+
+</body>
+</html>

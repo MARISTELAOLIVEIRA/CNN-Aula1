@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Train Model Interativo</title>
+
+<style>
+body {
+    margin: 0;
+    display: flex;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    font-family: Consolas, monospace;
+}
+
+/* código */
+.code {
+    width: 65%;
+    padding: 20px;
+    border-right: 1px solid #333;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+.line {
+    display: block;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.line:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.active {
+    background: rgba(0,255,200,0.2);
+}
+
+/* explicação */
+.explicacao {
+    width: 35%;
+    padding: 20px;
+    background: #0b1f29;
+}
+
+.keyword { color: #569cd6; }
+.comment { color: #6a9955; }
+.string { color: #ce9178; }
+.number { color: #b5cea8; }
+
+h2 {
+    color: #00ffcc;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="code" id="code">
+
+<span class="line" onclick="explicar(this,'import')">
+<span class="keyword">import</span> tensorflow as tf
+</span>
+
+<span class="line" onclick="explicar(this,'keras')">
+<span class="keyword">from</span> tensorflow.keras <span class="keyword">import</span> layers, models
+</span>
+
+<span class="line" onclick="explicar(this,'mnist')">
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+</span>
+
+<span class="line" onclick="explicar(this,'normalizacao')">
+x_train = x_train / <span class="number">255.0</span>
+</span>
+
+<span class="line" onclick="explicar(this,'reshape')">
+x_train = x_train.reshape(-1, 28, 28, 1)
+</span>
+
+<span class="line" onclick="explicar(this,'augmentation')">
+datagen = ImageDataGenerator(...)
+</span>
+
+<span class="line" onclick="explicar(this,'conv')">
+layers.Conv2D(32, (3,3), activation='relu')
+</span>
+
+<span class="line" onclick="explicar(this,'pooling')">
+layers.MaxPooling2D(2,2)
+</span>
+
+<span class="line" onclick="explicar(this,'flatten')">
+layers.Flatten()
+</span>
+
+<span class="line" onclick="explicar(this,'dense')">
+layers.Dense(128, activation='relu')
+</span>
+
+<span class="line" onclick="explicar(this,'softmax')">
+layers.Dense(10, activation='softmax')
+</span>
+
+<span class="line" onclick="explicar(this,'compile')">
+model.compile(...)
+</span>
+
+<span class="line" onclick="explicar(this,'fit')">
+model.fit(...)
+</span>
+
+<span class="line" onclick="explicar(this,'evaluate')">
+model.evaluate(...)
+</span>
+
+<span class="line" onclick="explicar(this,'save')">
+model.save("model.keras")
+</span>
+
+</div>
+
+<div class="explicacao">
+<h2>🧠 Explicação</h2>
+<p id="texto">
+Clique em uma linha para ver a explicação 👈
+</p>
+</div>
+
+<script>
+
+function explicar(elemento, tipo) {
+
+    // remove seleção anterior
+    document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+
+    // destaca linha
+    elemento.classList.add('active');
+
+    const explicacoes = {
+
+        import: "Importa o TensorFlow, que é o cérebro da Inteligência Artificial.",
+
+        keras: "Importa as ferramentas para montar a rede neural (camadas).",
+
+        mnist: "Carrega o dataset de números escritos à mão (base do treino).",
+
+        normalizacao: "Transforma valores de 0–255 para 0–1, facilitando o aprendizado.",
+
+        reshape: "Ajusta o formato para o padrão que a CNN entende.",
+
+        augmentation: "Cria variações das imagens para melhorar a generalização.",
+
+        conv: "Detecta padrões como bordas, linhas e curvas.",
+
+        pooling: "Reduz a imagem mantendo o que é mais importante.",
+
+        flatten: "Transforma a imagem em vetor para classificação.",
+
+        dense: "Aprende padrões complexos combinando informações.",
+
+        softmax: "Transforma a saída em probabilidades.",
+
+        compile: "Define como a IA aprende (erro + otimização).",
+
+        fit: "Treina a IA com milhares de exemplos.",
+
+        evaluate: "Testa a IA com dados que ela nunca viu.",
+
+        save: "Salva o modelo para uso no sistema Flask."
+    };
+
+    document.getElementById("texto").innerText = explicacoes[tipo];
+}
+
+</script>
+
+</body>
+</html>
